@@ -1,0 +1,48 @@
+{
+  "name": "coinpopbit-futures-math",
+  "version": "1.0.0",
+  "description": "Deterministic zero-dependency math estimates for isolated futures liquidation price, breakeven, risk-based position sizing, average entry price, and risk-reward ratio.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "keywords": [
+    "crypto",
+    "futures",
+    "perpetual",
+    "liquidation-price",
+    "breakeven",
+    "position-sizing",
+    "risk-reward",
+    "average-entry-price",
+    "trading-math",
+    "finance"
+  ],
+  "author": "CoinPopBit <contact@coinpopbit.com>",
+  "license": "MIT",
+  "homepage": "https://coinpopbit.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wlwli1/coinpopbit-futures-math.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wlwli1/coinpopbit-futures-math/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
