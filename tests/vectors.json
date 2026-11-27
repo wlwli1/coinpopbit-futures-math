@@ -1,0 +1,225 @@
+{
+  "tolerance": 1e-9,
+  "isolatedLiquidationPrice": [
+    {
+      "name": "tool-pages example: fee style 3x long (E=100000, N=10000, mmr=0.5%, fee=0.05%)",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 3, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expected": { "liquidationPrice": 67035.36115300821, "bankruptcyPrice": 66666.66666666666, "initialMargin": 3333.3333333333335, "maintenanceMargin": 50, "maxIsolatedLoss": 3333.3333333333335 }
+    },
+    {
+      "name": "tool-pages example: fee style 10x long (E=100000, N=10000, mmr=0.5%, fee=0.05%)",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expected": { "liquidationPrice": 90497.73755656109, "bankruptcyPrice": 90000, "initialMargin": 1000, "maintenanceMargin": 50, "maxIsolatedLoss": 1000 }
+    },
+    {
+      "name": "tool-pages example: fee style 10x short (E=100000, N=10000, mmr=0.5%, fee=0.05%)",
+      "input": { "side": "short", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expected": { "liquidationPrice": 109398.30930084534, "bankruptcyPrice": 110000, "initialMargin": 1000, "maintenanceMargin": 50, "maxIsolatedLoss": 1000 }
+    },
+    {
+      "name": "tool-pages example: fee style 100x long",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 100, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expected": { "liquidationPrice": 99547.5113122172, "bankruptcyPrice": 99000, "initialMargin": 100, "maintenanceMargin": 50, "maxIsolatedLoss": 100 }
+    },
+    {
+      "name": "fee style 10x long with extra margin X=500 (maxIsolatedLoss includes X)",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 500, "style": "fee" },
+      "expected": { "liquidationPrice": 85470.08547008547, "bankruptcyPrice": 85000, "initialMargin": 1500, "maintenanceMargin": 50, "maxIsolatedLoss": 1500 }
+    },
+    {
+      "name": "mmr style 10x long with extra margin X=500 (fee=0.055%)",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0.00055, "extraMargin": 500, "style": "mmr" },
+      "expected": { "liquidationPrice": 85424.37033835945, "bankruptcyPrice": 85000, "initialMargin": 1500, "maintenanceMargin": 50, "maxIsolatedLoss": 1500 }
+    },
+    {
+      "name": "mmr style 10x short with extra margin X=500 (fee=0.055%)",
+      "input": { "side": "short", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0.00055, "extraMargin": 500, "style": "mmr" },
+      "expected": { "liquidationPrice": 114425.12588225729, "bankruptcyPrice": 115000, "initialMargin": 1500, "maintenanceMargin": 50, "maxIsolatedLoss": 1500 }
+    },
+    {
+      "name": "add style 10x long with extra margin X=500",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0, "extraMargin": 500, "style": "add" },
+      "expected": { "liquidationPrice": 85500, "bankruptcyPrice": 85000, "initialMargin": 1500, "maintenanceMargin": 50, "maxIsolatedLoss": 1500 }
+    },
+    {
+      "name": "add style 10x short with extra margin X=500",
+      "input": { "side": "short", "entryPrice": 100000, "leverage": 10, "notional": 10000, "mmr": 0.005, "feeRate": 0, "extraMargin": 500, "style": "add" },
+      "expected": { "liquidationPrice": 114500, "bankruptcyPrice": 115000, "initialMargin": 1500, "maintenanceMargin": 50, "maxIsolatedLoss": 1500 }
+    },
+    {
+      "name": "1x long clamps liquidationPrice and bankruptcyPrice to 0",
+      "input": { "side": "long", "entryPrice": 50000, "leverage": 1, "notional": 5000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expected": { "liquidationPrice": 0, "bankruptcyPrice": 0, "distancePct": -100, "initialMargin": 5000, "maxIsolatedLoss": 5000 }
+    },
+    {
+      "name": "1x short stays valid above entry",
+      "input": { "side": "short", "entryPrice": 50000, "leverage": 1, "notional": 5000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expected": { "liquidationPrice": 99453.00845350572, "bankruptcyPrice": 100000, "initialMargin": 5000, "maxIsolatedLoss": 5000 }
+    },
+    {
+      "name": "error: wrong-side liquidation (mmr >= 1/L on 200x long)",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 200, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expectError": true
+    },
+    {
+      "name": "error: denominator <= 0 in fee style (mmr + fee >= 1)",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 5, "notional": 10000, "mmr": 0.6, "feeRate": 0.4, "extraMargin": 0, "style": "fee" },
+      "expectError": true
+    },
+    {
+      "name": "error: mmr >= 1 in mmr style",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 5, "notional": 10000, "mmr": 1.0, "feeRate": 0.0005, "extraMargin": 0, "style": "mmr" },
+      "expectError": true
+    },
+    {
+      "name": "error: leverage < 1",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 0.5, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "fee" },
+      "expectError": true
+    },
+    {
+      "name": "error: negative extraMargin",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 5, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": -10, "style": "fee" },
+      "expectError": true
+    },
+    {
+      "name": "error: invalid style",
+      "input": { "side": "long", "entryPrice": 100000, "leverage": 5, "notional": 10000, "mmr": 0.005, "feeRate": 0.0005, "extraMargin": 0, "style": "unknown" },
+      "expectError": true
+    }
+  ],
+  "breakevenPrice": [
+    {
+      "name": "bep-page example: long E=3000, taker 0.05% both ways, no funding",
+      "input": { "side": "long", "entryPrice": 3000, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "fundingRate": 0, "settlements": 0 },
+      "expected": { "breakevenPrice": 3003.0015007503754, "fundingFraction": 0 }
+    },
+    {
+      "name": "bep-page example: long E=3000, maker 0.02% both ways, no funding",
+      "input": { "side": "long", "entryPrice": 3000, "openFeeRate": 0.0002, "closeFeeRate": 0.0002, "fundingRate": 0, "settlements": 0 },
+      "expected": { "breakevenPrice": 3001.2002400480095, "fundingFraction": 0 }
+    },
+    {
+      "name": "futures-calc-page example: long E=150, fo=fc=0.05%, fr=0.01% x 3 settlements",
+      "input": { "side": "long", "entryPrice": 150, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "fundingRate": 0.0001, "settlements": 3 },
+      "expected": { "breakevenPrice": 150.1950975487744, "fundingFraction": 0.0003 }
+    },
+    {
+      "name": "short with positive funding (short receives funding, F = -0.0003)",
+      "input": { "side": "short", "entryPrice": 150, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "fundingRate": 0.0001, "settlements": 3 },
+      "expected": { "breakevenPrice": 149.8950524737631, "fundingFraction": -0.0003 }
+    },
+    {
+      "name": "explicit fundingFraction override (long receiving negative funding)",
+      "input": { "side": "long", "entryPrice": 3000, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "fundingFraction": -0.0003 },
+      "expected": { "breakevenPrice": 3002.101050525263, "fundingFraction": -0.0003 }
+    },
+    {
+      "name": "error: closeFeeRate >= 1",
+      "input": { "side": "long", "entryPrice": 3000, "openFeeRate": 0.0005, "closeFeeRate": 1.0, "fundingRate": 0, "settlements": 0 },
+      "expectError": true
+    },
+    {
+      "name": "error: negative settlements",
+      "input": { "side": "long", "entryPrice": 3000, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "fundingRate": 0.0001, "settlements": -1 },
+      "expectError": true
+    }
+  ],
+  "roundTripFee": [
+    {
+      "name": "futures-calc-page example: E=150, exit=bep(150.1950975487744), N=2000, fo=fc=0.05%",
+      "input": { "entryPrice": 150, "exitPrice": 150.1950975487744, "notional": 2000, "openFeeRate": 0.0005, "closeFeeRate": 0.0005 },
+      "expected": { "openFee": 1.0, "closeFee": 1.0013006503251627, "totalFee": 2.0013006503251627 }
+    },
+    {
+      "name": "error: non-positive exitPrice",
+      "input": { "entryPrice": 150, "exitPrice": 0, "notional": 2000, "openFeeRate": 0.0005, "closeFeeRate": 0.0005 },
+      "expectError": true
+    }
+  ],
+  "positionSizeByRisk": [
+    {
+      "name": "position-size-page example: bal=2000, risk=1.5%, long E=3000, S=2880, 3x, fo=fc=0.05%, fee style",
+      "input": { "side": "long", "balance": 2000, "riskPct": 1.5, "entryPrice": 3000, "stopPrice": 2880, "leverage": 3, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "mmr": 0.005, "style": "fee" },
+      "expected": { "riskAmount": 30, "quantity": 0.2440214738905157, "notional": 732.0644216715471, "margin": 244.0214738905157, "stopDistancePct": 4, "estimatedLiquidationPrice": 2011.0608345902464, "liqBeforeStop": false }
+    },
+    {
+      "name": "position-size-page liquidation-before-stop warning (30x long, stop -4%)",
+      "input": { "side": "long", "balance": 2000, "riskPct": 1.5, "entryPrice": 3000, "stopPrice": 2880, "leverage": 30, "openFeeRate": 0.0005, "closeFeeRate": 0.0005, "mmr": 0.005, "style": "fee" },
+      "expected": { "riskAmount": 30, "liqBeforeStop": true }
+    },
+    {
+      "name": "short position sizing with mmr style (E=3000, S=3120, 5x)",
+      "input": { "side": "short", "balance": 2000, "riskPct": 2.0, "entryPrice": 3000, "stopPrice": 3120, "leverage": 5, "openFeeRate": 0.0002, "closeFeeRate": 0.00055, "mmr": 0.005, "style": "mmr" },
+      "expected": { "riskAmount": 40, "quantity": 0.3270218123548841, "notional": 981.0654370646523, "margin": 196.21308741293046, "stopDistancePct": 4, "estimatedLiquidationPrice": 3582.089552238806, "liqBeforeStop": false }
+    },
+    {
+      "name": "error: stop on wrong side for long (S >= E)",
+      "input": { "side": "long", "balance": 2000, "riskPct": 1.5, "entryPrice": 3000, "stopPrice": 3050, "leverage": 3, "openFeeRate": 0.0005, "closeFeeRate": 0.0005 },
+      "expectError": true
+    },
+    {
+      "name": "error: stop on wrong side for short (S <= E)",
+      "input": { "side": "short", "balance": 2000, "riskPct": 1.5, "entryPrice": 3000, "stopPrice": 2950, "leverage": 3, "openFeeRate": 0.0005, "closeFeeRate": 0.0005 },
+      "expectError": true
+    }
+  ],
+  "averageEntryPrice": [
+    {
+      "name": "calc-pages-3 example: 2@3400 + 2@3000, target 3100 at 2800",
+      "buys": [{ "price": 3400, "quantity": 2 }, { "price": 3000, "quantity": 2 }],
+      "options": { "newPrice": 2800, "targetAverage": 3100 },
+      "expected": { "averagePrice": 3200, "totalQuantity": 4, "totalCost": 12800, "additionalQuantity": 1.3333333333333333, "additionalCost": 3733.333333333333, "newAveragePrice": 3100 }
+    },
+    {
+      "name": "averaging up (P > T > A): 4@3200, target 3300 at 3600",
+      "buys": [{ "price": 3200, "quantity": 4 }],
+      "options": { "newPrice": 3600, "targetAverage": 3300 },
+      "expected": { "averagePrice": 3200, "totalQuantity": 4, "totalCost": 12800, "additionalQuantity": 1.3333333333333333, "additionalCost": 4800, "newAveragePrice": 3300 }
+    },
+    {
+      "name": "without target options returns null additional fields",
+      "buys": [{ "price": 100, "quantity": 1 }, { "price": 200, "quantity": 3 }],
+      "options": {},
+      "expected": { "averagePrice": 175, "totalQuantity": 4, "totalCost": 700, "additionalQuantity": null, "additionalCost": null, "newAveragePrice": null }
+    },
+    {
+      "name": "error: targetAverage outside (newPrice, currentAverage)",
+      "buys": [{ "price": 3200, "quantity": 4 }],
+      "options": { "newPrice": 2800, "targetAverage": 2700 },
+      "expectError": true
+    },
+    {
+      "name": "error: empty buys list",
+      "buys": [],
+      "options": {},
+      "expectError": true
+    }
+  ],
+  "riskRewardRatio": [
+    {
+      "name": "calc-pages-3 example: long E=150, S=144, T=165, fee=0.05%",
+      "input": { "side": "long", "entryPrice": 150, "stopPrice": 144, "targetPrice": 165, "feeRate": 0.0005 },
+      "expected": { "risk": 6, "reward": 15, "ratio": 2.5, "breakevenWinRate": 0.2857142857142857, "feeAdjustedRatio": 2.414592484138604, "feeAdjustedBreakevenWinRate": 0.2928607160723219 }
+    },
+    {
+      "name": "short E=150, S=156, T=135, fee=0.05%",
+      "input": { "side": "short", "entryPrice": 150, "stopPrice": 156, "targetPrice": 135, "feeRate": 0.0005 },
+      "expected": { "risk": 6, "reward": 15, "ratio": 2.5, "breakevenWinRate": 0.2857142857142857, "feeAdjustedRatio": 2.414675767918089, "feeAdjustedBreakevenWinRate": 0.2928535732133933 }
+    },
+    {
+      "name": "fees wipe out reward -> feeAdjustedRatio null and win rate 1.0",
+      "input": { "side": "long", "entryPrice": 100, "stopPrice": 99, "targetPrice": 100.05, "feeRate": 0.001 },
+      "expected": { "risk": 1, "reward": 0.05, "ratio": 0.05, "feeAdjustedRatio": null, "feeAdjustedBreakevenWinRate": 1 }
+    },
+    {
+      "name": "error: invalid long price ordering (target <= entry)",
+      "input": { "side": "long", "entryPrice": 150, "stopPrice": 144, "targetPrice": 150, "feeRate": 0.0005 },
+      "expectError": true
+    },
+    {
+      "name": "error: invalid short price ordering (stop <= entry)",
+      "input": { "side": "short", "entryPrice": 150, "stopPrice": 145, "targetPrice": 135, "feeRate": 0.0005 },
+      "expectError": true
+    }
+  ]
+}
