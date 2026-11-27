@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coinpopbit-futures-math"
+version = "1.0.0"
+description = "Deterministic zero-dependency math estimates for isolated futures liquidation price, breakeven, risk-based position sizing, average entry price, and risk-reward ratio."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "CoinPopBit", email = "contact@coinpopbit.com" }
+]
+keywords = [
+  "crypto",
+  "futures",
+  "perpetual",
+  "liquidation-price",
+  "breakeven",
+  "position-sizing",
+  "risk-reward",
+  "average-entry-price",
+  "trading-math",
+  "finance",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial",
+]
+
+[project.urls]
+Homepage = "https://coinpopbit.com/"
+Repository = "https://github.com/wlwli1/coinpopbit-futures-math"
+Issues = "https://github.com/wlwli1/coinpopbit-futures-math/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
